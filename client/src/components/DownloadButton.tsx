@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Feature } from "../types/content";
-import { generateTreatmentsPDF } from "../utils/pdfGenerator";
 
 type Props = {
   treatments: ReadonlyArray<Feature>;
@@ -18,38 +17,24 @@ export default function DownloadButton({ treatments, contactInfo }: Props) {
   const handleDownload = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    
+
     setIsGenerating(true);
     try {
-      // Generate PDF immediately while user interaction is active (important for mobile)
-      // Don't delay on mobile as it breaks the user interaction context
-      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      
-      if (!isMobile) {
-        // Small delay only on desktop to show loading state
-        await new Promise((resolve) => setTimeout(resolve, 300));
-      }
-      
-      // Generate PDF - this must happen in the user interaction context
+      // Dynamically load jsPDF only when the user actually clicks Download
+      const { generateTreatmentsPDF } = await import("../utils/pdfGenerator");
       generateTreatmentsPDF(treatments, contactInfo);
-      
-      // Give mobile browsers time to process
-      if (isMobile) {
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-      }
     } catch (error) {
       console.error("Error generating PDF:", error);
-      // Better error message for mobile users
       const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      
+
       let errorMsg = "There was an error generating the PDF. Please try again.";
       if (isIOS) {
         errorMsg = "The PDF should open in a new tab. If it didn't, please check your browser's popup settings.";
       } else if (isMobile) {
         errorMsg = "If the download didn't start, please check your browser's download settings or try using Chrome browser.";
       }
-      
+
       alert(errorMsg);
     } finally {
       setIsGenerating(false);

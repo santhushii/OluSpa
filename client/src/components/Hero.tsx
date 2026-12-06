@@ -37,54 +37,44 @@ export default function Hero({
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     setCurrentIndex(0);
-    setProgress(0);
   }, [slideshowImages]);
 
-  // Auto-play slideshow
+  // Preload only the next slide gently to avoid bandwidth spikes on slower mobile networks
   useEffect(() => {
-    if (slideshowImages.length <= 1 || isHovered) {
-      setProgress(0);
+    if (slideshowImages.length <= 1) return;
+    const nextIndex = (currentIndex + 1) % slideshowImages.length;
+    const img = new Image();
+    img.src = slideshowImages[nextIndex];
+  }, [currentIndex, slideshowImages]);
+
+  // Auto-play slideshow (zero-re-render CSS progress bar instead of 50ms setInterval)
+  useEffect(() => {
+    if (slideshowImages.length <= 1 || isHovered || shouldReduceMotion) {
       return;
     }
 
-    const interval = 7000; // 7 seconds
-    const progressInterval = 50; // Update progress every 50ms
-    let progressValue = 0;
-
-    const progressTimer = setInterval(() => {
-      progressValue += (100 / (interval / progressInterval));
-      setProgress(Math.min(progressValue, 100));
-    }, progressInterval);
-
     const slideTimer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % slideshowImages.length);
-      setProgress(0);
-      progressValue = 0;
-    }, interval);
+    }, 7000);
 
     return () => {
       clearInterval(slideTimer);
-      clearInterval(progressTimer);
     };
-  }, [slideshowImages, currentIndex, isHovered]);
+  }, [slideshowImages, isHovered, shouldReduceMotion]);
 
   const goToSlide = (index: number) => {
     setCurrentIndex(index);
-    setProgress(0);
   };
 
   const goToPrevious = () => {
     setCurrentIndex((prev) => (prev - 1 + slideshowImages.length) % slideshowImages.length);
-    setProgress(0);
   };
 
   const goToNext = () => {
     setCurrentIndex((prev) => (prev + 1) % slideshowImages.length);
-    setProgress(0);
   };
 
   return (
@@ -94,8 +84,8 @@ export default function Hero({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Slideshow Container - Reduced Height */}
-      <div className="h-[45vh] min-h-[320px] md:min-h-[400px] lg:min-h-[480px] w-full relative">
+      {/* Slideshow Container - Mobile-first height so title, subtitle, and buttons never clip */}
+      <div className="h-[58vh] min-h-[430px] sm:h-[54vh] sm:min-h-[460px] md:min-h-[500px] lg:min-h-[540px] w-full relative">
         <AnimatePresence mode="wait" initial={false}>
           {slideshowImages.map((src, index) =>
             index === currentIndex ? (
@@ -110,73 +100,62 @@ export default function Hero({
                   ease: [0.25, 0.46, 0.45, 0.94] 
                 }}
               >
-                <motion.img
+                <img
                   src={src}
                   alt={`${imageAlt} - Slide ${index + 1}`}
                   className="absolute inset-0 h-full w-full object-cover"
                   loading={index === 0 ? "eager" : "lazy"}
-                  initial={{ scale: 1.15 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 15, ease: "easeOut", repeat: Infinity, repeatType: "reverse", repeatDelay: 2 }}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  decoding={index === 0 ? "sync" : "async"}
                 />
               </motion.div>
             ) : null
           )}
         </AnimatePresence>
 
-        {/* Enhanced Overlay Gradients */}
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-[#040b07]/80 via-[#1a2e21]/60 to-[#1a3b2a]/30 mix-blend-multiply"
-          aria-hidden="true"
-          animate={{
-            opacity: [0.75, 0.85, 0.8, 0.9, 0.75],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-        <motion.div 
-          className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent" 
+        {/* Original Brand Evergreen Overlay Gradients */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#040b07]/82 via-[#1a2e21]/62 to-[#1a3b2a]/32 mix-blend-multiply"
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30" />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent"
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30" aria-hidden="true" />
 
-        {/* Navigation Arrows */}
+        {/* Navigation Arrows (hidden on narrow phones so hero text stays uncluttered) */}
         {slideshowImages.length > 1 && (
           <>
             <button
               type="button"
               onClick={goToPrevious}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white transition-all duration-300 hover:bg-white/20 hover:scale-110 hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent"
+              className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-11 h-11 md:w-13 md:h-13 rounded-full bg-white/10 backdrop-blur-md border border-white/25 text-white transition-all duration-300 hover:bg-white/20 hover:scale-105 hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/50"
               aria-label="Previous slide"
             >
-              <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <button
               type="button"
               onClick={goToNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white transition-all duration-300 hover:bg-white/20 hover:scale-110 hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent"
+              className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-11 h-11 md:w-13 md:h-13 rounded-full bg-white/10 backdrop-blur-md border border-white/25 text-white transition-all duration-300 hover:bg-white/20 hover:scale-105 hover:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/50"
               aria-label="Next slide"
             >
-              <svg className="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
               </svg>
             </button>
           </>
         )}
 
-        {/* Progress Bar */}
-        {slideshowImages.length > 1 && !isHovered && (
-          <div className="absolute top-0 left-0 right-0 h-1 bg-white/10 z-30">
-            <motion.div
-              className="h-full bg-white/80 backdrop-blur-sm"
-              initial={{ width: "0%" }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.05, ease: "linear" }}
+        {/* Progress Bar (pure CSS animation, zero React re-renders) */}
+        {slideshowImages.length > 1 && !isHovered && !shouldReduceMotion && (
+          <div className="absolute top-0 left-0 right-0 h-1 bg-white/10 z-30" aria-hidden="true">
+            <div
+              key={`progress-${currentIndex}`}
+              className="h-full bg-white/80 hero-progress-bar"
             />
           </div>
         )}
@@ -220,20 +199,22 @@ export default function Hero({
 
       {/* Content Overlay */}
       <div className="absolute inset-0 flex items-center pointer-events-none">
-        <div className="mx-auto max-w-container px-4 w-full pointer-events-auto">
+        <div className="mx-auto max-w-container px-5 sm:px-14 md:px-16 lg:px-12 pb-8 sm:pb-4 w-full pointer-events-auto">
           {badgeLabel ? (
-            <motion.div className="mb-5 md:mb-6" {...supportingAnimation}>
+            <motion.div className="mb-3.5 sm:mb-5" {...supportingAnimation}>
               <Badge label={badgeLabel} />
             </motion.div>
           ) : null}
           <motion.h1
             id="hero-title"
-            className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight drop-shadow-2xl mb-4 md:mb-6"
+            aria-label={title}
+            className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight drop-shadow-2xl mb-3 sm:mb-5"
             {...headingAnimation}
           >
             {chars.map((c, i) => (
               <motion.span
                 key={`${c}-${i}`}
+                aria-hidden="true"
                 variants={shouldReduceMotion ? undefined : letter}
                 style={{ display: "inline-block" }}
                 className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
@@ -243,14 +224,14 @@ export default function Hero({
             ))}
           </motion.h1>
           <motion.p 
-            className="text-white/95 mt-4 md:mt-5 max-w-2xl text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed drop-shadow-lg" 
+            className="text-white/95 mt-2 sm:mt-4 max-w-2xl text-sm sm:text-lg md:text-xl lg:text-2xl leading-relaxed drop-shadow-lg" 
             {...supportingAnimation}
           >
             {subtitle}
           </motion.p>
           {ctaLabel && (
             <motion.div 
-              className="mt-8 md:mt-10 flex flex-wrap gap-4" 
+              className="mt-6 sm:mt-8 md:mt-10 flex flex-wrap gap-3 sm:gap-4" 
               {...supportingAnimation}
               initial="hidden"
               animate="visible"
@@ -268,7 +249,7 @@ export default function Hero({
               {onPrimaryAction ? (
                 <motion.button
                   type="button"
-                  className="group inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm px-8 md:px-10 py-3.5 md:py-4 text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-olu-ink shadow-xl transition-all duration-300 hover:bg-white hover:shadow-2xl hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="group inline-flex items-center justify-center rounded-full bg-olu-cream px-7 sm:px-9 py-3.5 md:py-4 text-xs md:text-sm font-bold uppercase tracking-[0.25em] text-olu-ink border border-olu-gold/50 shadow-xl transition-all duration-300 hover:bg-white hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olu-gold"
                   aria-label={ctaLabel}
                   onClick={onPrimaryAction}
                   whileHover={{ scale: 1.05, y: -2 }}
@@ -285,7 +266,7 @@ export default function Hero({
               ) : (
                 <motion.a
                   href={ctaHref}
-                  className="group inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm px-8 md:px-10 py-3.5 md:py-4 text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-olu-ink shadow-xl transition-all duration-300 hover:bg-white hover:shadow-2xl hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="group inline-flex items-center justify-center rounded-full bg-olu-cream px-7 sm:px-9 py-3.5 md:py-4 text-xs md:text-sm font-bold uppercase tracking-[0.25em] text-olu-ink border border-olu-gold/50 shadow-xl transition-all duration-300 hover:bg-white hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olu-gold"
                   aria-label={ctaLabel}
                   onClick={handleSmoothScroll}
                   whileHover={{ scale: 1.05, y: -2 }}
@@ -302,7 +283,7 @@ export default function Hero({
               )}
               <motion.a
                 href="#gallery"
-                className="group inline-flex items-center justify-center rounded-full border-2 border-white/90 backdrop-blur-sm px-8 md:px-10 py-3.5 md:py-4 text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-white transition-all duration-300 hover:bg-white/20 hover:border-white hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="group inline-flex items-center justify-center rounded-full border-2 border-olu-cream/85 bg-black/20 backdrop-blur-sm px-7 sm:px-9 py-3.5 md:py-4 text-xs md:text-sm font-bold uppercase tracking-[0.25em] text-olu-cream transition-all duration-300 hover:bg-olu-cream/20 hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 onClick={handleSmoothScroll}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.98 }}

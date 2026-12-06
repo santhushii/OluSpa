@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type GalleryImage = {
@@ -60,53 +60,48 @@ export default function Gallery({ images }: Props) {
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  useEffect(() => {
     if (selectedImage === null) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") goToPrevious();
-    if (e.key === "ArrowRight") goToNext();
-  };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") goToPrevious();
+      if (e.key === "ArrowRight") goToNext();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedImage, images.length]);
+
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
 
   return (
     <>
-      <motion.div
-        className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={containerVariants}
-      >
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {images.map((image, index) => (
-          <motion.div
+          <button
             key={index}
-            variants={itemVariants}
-            className="relative aspect-square overflow-hidden rounded-xl bg-olu-beige cursor-pointer group"
+            type="button"
+            className="relative aspect-square overflow-hidden rounded-xl sm:rounded-2xl bg-olu-beige cursor-pointer group text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olu-green"
             onClick={() => openLightbox(index)}
-            whileHover={{ scale: 1.05, y: -5 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            aria-label={`View ${image.alt} in full size`}
           >
-            <motion.img
+            <img
               src={image.src}
               alt={image.alt}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
               decoding="async"
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              whileHover={{ scale: 1.15 }}
-              transition={{ duration: 0.5 }}
             />
-            <motion.div 
-              className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 1 }}
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileHover={{ opacity: 1, scale: 1 }}
-                className="text-white"
-              >
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div className="text-white">
                 <svg
-                  className="w-10 h-10"
+                  className="w-8 h-8 sm:w-10 sm:h-10"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -119,28 +114,29 @@ export default function Gallery({ images }: Props) {
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"
                   />
                 </svg>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
             {image.category && (
-              <div className="absolute top-3 left-3 px-2 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-xs font-medium">
+              <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-sm text-white text-[11px] font-medium">
                 {image.category}
               </div>
             )}
-          </motion.div>
+          </button>
         ))}
-      </motion.div>
+      </div>
 
       {/* Enhanced Lightbox */}
       <AnimatePresence>
         {selectedImage !== null && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Gallery image lightbox"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm p-4"
             onClick={closeLightbox}
-            onKeyDown={handleKeyDown}
-            tabIndex={-1}
           >
             {/* Close Button */}
             <motion.button

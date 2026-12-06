@@ -68,6 +68,15 @@ export default function BookingModal({
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
     if (defaultTreatment) {
       setForm((prev) => ({
         ...prev,
@@ -405,20 +414,26 @@ Thank you!`;
             aria-hidden="true"
           />
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="booking-modal-title"
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", stiffness: 260, damping: 30 }}
             className="fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-4"
-            onClick={(event) => event.stopPropagation()}
+            onClick={onClose}
           >
-            <div className="w-full max-w-2xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-white shadow-2xl">
+            <div
+              className="w-full max-w-2xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-white shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            >
               {/* Header */}
               <div className="sticky top-0 z-10 bg-white border-b border-olu-beige/30 px-4 sm:px-6 md:px-8 pt-4 sm:pt-5 md:pt-6 pb-3 sm:pb-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-olu-green mb-1 font-semibold">Book Now</p>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-serifDisplay text-olu-ink">Reserve Your Treatment</h2>
+                    <h2 id="booking-modal-title" className="text-xl sm:text-2xl md:text-3xl font-serifDisplay text-olu-ink">Reserve Your Treatment</h2>
                     <p className="text-xs sm:text-sm text-olu-body mt-1 sm:mt-2">Fill in your details and we'll prepare your booking message</p>
                   </div>
                   <button

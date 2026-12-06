@@ -1,0 +1,21 @@
+{
+  "name": "OLU Ayurveda Beach Resort & Spa",
+  "short_name": "OLU Spa",
+  "description": "Authentic Ayurveda treatments, therapeutic massage, Shirodhara, acupuncture, spa packages, and beachside yoga in Mirissa, Matara, Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF7F0",
+  "theme_color": "#2E8B57",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

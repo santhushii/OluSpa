@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://oluspa.com/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://oluspa.com/og/og.jpg</image:loc>
+      <image:title>OLU Ayurveda Beach Resort and Spa in Mirissa, Matara, Sri Lanka</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://oluspa.com/img/therapeutic-massage.webp</image:loc>
+      <image:title>Therapeutic Massage at OLU Ayurveda Beach Resort</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://oluspa.com/img/ayurvedic-treatments.webp</image:loc>
+      <image:title>Authentic Ayurvedic Treatments and Shirodhara in Mirissa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://oluspa.com/img/spa-packages.webp</image:loc>
+      <image:title>Ayurveda Spa Packages in Mirissa, Matara</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://oluspa.com/img/yoga.webp</image:loc>
+      <image:title>Beachside Yoga at OLU Ayurveda Beach Resort</image:title>
+    </image:image>
+  </url>
+</urlset>

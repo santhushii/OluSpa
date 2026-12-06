@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin-whatsapp.html
+
+Sitemap: https://oluspa.com/sitemap.xml

@@ -15,12 +15,12 @@ const primaryContact: ContactInfo = {
 
 export const site = {
   meta: {
-    title: "Ayurveda Treatments | OLU Ayurveda Beach Villa",
+    title: "Ayurveda Treatments & Spa in Mirissa, Matara | OLU Ayurveda Beach Resort",
     description:
-      "Rejuvenating therapies in a serene beach-side setting: therapeutic massage, Ayurvedic treatments, acupuncture, spa packages, facial treatments, and yoga.",
+      "Authentic Ayurveda treatments, therapeutic massage, Shirodhara, acupuncture, spa packages, facial treatments, and beachside yoga at OLU Ayurveda Beach Resort in Mirissa, Matara, Sri Lanka.",
     url: "https://oluspa.com",
     ogImage: "/og/og.jpg",
-    keywords: "Ayurveda treatments, Sri Lanka, Mirissa, spa resort, therapeutic massage, Shirodhara, Kati Vasti, steam bath, yoga, acupuncture, wellness retreat, beach resort, Ayurvedic healing, traditional medicine, spa packages, facial treatments",
+    keywords: "oluspa, oluspa.com, OLU Ayurveda Beach Resort, Ayurveda treatments Mirissa, spa in Matara, Sri Lanka Ayurveda spa, therapeutic massage Mirissa, Shirodhara, Kati Vasti, steam bath, yoga Mirissa, acupuncture Matara, wellness retreat Southern Province, beach resort spa packages, facial treatments",
     author: "OLU Ayurveda Beach Resort",
     siteName: "OLU Ayurveda Beach Resort",
     locale: "en_US",
@@ -34,9 +34,10 @@ export const site = {
   navigation: {
     links: [
       { label: "Home", href: "/" },
-      { label: "Rooms", href: "#rooms" },
+      { label: "Wellness", href: "#wellness" },
+      { label: "Treatments", href: "#treatments" },
       { label: "Gallery", href: "#gallery" },
-      { label: "Ayurveda Treatments", href: "#treatments" },
+      { label: "FAQ", href: "#faq" },
       { label: "Contact", href: "#book" }
     ],
     cta: {
@@ -46,7 +47,7 @@ export const site = {
     overlay: {
       socials: sharedSocials,
       contact: primaryContact,
-      copyright: "Copyright © 2025 - Olu Ayurveda Beach Resort - All Rights Reserved"
+      copyright: "Copyright © 2026 - OLU Ayurveda Beach Resort - All Rights Reserved"
     }
   },
   hero: {
@@ -65,8 +66,8 @@ export const site = {
       "/img/8.webp",
       "/img/9.webp"
     ],
-    imageAlt: "Herbal oils and flowers in a serene spa setting",
-    badgeLabel: undefined,
+    imageAlt: "Ayurvedic herbal oils, flowers, and serene beachside spa sanctuary at OLU Ayurveda Beach Resort in Mirissa, Matara",
+    badgeLabel: "Season's Greetings · Christmas Wellness",
     ctaLabel: "Book Now",
     ctaHref: "#book"
   },
@@ -79,7 +80,7 @@ export const site = {
       description:
         "Relieve tension, improve circulation, and restore calm with targeted pressure and flowing techniques.",
       image: "/img/therapeutic-massage.webp",
-      alt: "Therapeutic massage in a tranquil setting"
+      alt: "Therapeutic full-body massage session at OLU Ayurveda Beach Resort in Mirissa, Sri Lanka"
     },
     {
       key: "ayurvedic-treatments",
@@ -87,7 +88,7 @@ export const site = {
       description:
         "Authentic traditional therapies: Shirodhara, Kati Vasti, Steam Bath, Pichu (Oil Pack), Lepana (Paste Applications), and Pinda Sweda (Herbal Stamping). Each treatment is personalized to balance your doshas and restore harmony.",
       image: "/img/ayurvedic-treatments.webp",
-      alt: "Ayurvedic oils and herbs"
+      alt: "Traditional Sri Lankan Ayurvedic herbal oils, Shirodhara, and natural therapies in Mirissa"
     },
     {
       key: "acupuncture",
@@ -95,7 +96,7 @@ export const site = {
       description:
         "Gentle, precise stimulation points to support energy flow, pain relief, and deep relaxation.",
       image: "/img/acupuncture.webp",
-      alt: "Acupuncture therapy session"
+      alt: "Acupuncture therapy session for holistic pain relief and relaxation in Mirissa, Matara"
     },
     {
       key: "spa-packages",
@@ -103,14 +104,14 @@ export const site = {
       description:
         "Complete wellness experiences: Full Body Massage with Shirodhara; Full Body Massage, Shirodhara & Steam Bath; or Full Body Massage, Shirodhara & Herbal Bath. Each package is designed for deep relaxation and holistic healing.",
       image: "/img/spa-packages.webp",
-      alt: "Spa package essentials"
+      alt: "Signature Ayurveda spa packages with Shirodhara and herbal steam bath in Mirissa"
     },
     {
       key: "facial-treatments",
       title: "Facial Treatments",
       description: "Nourishing facials using herbal blends for refreshed, glowing skin.",
       image: "/img/facial-treatments.webp",
-      alt: "Ayurvedic facial care"
+      alt: "Natural herbal Ayurvedic facial treatment for glowing skin at OLU Spa Mirissa"
     },
     {
       key: "yoga",
@@ -118,7 +119,7 @@ export const site = {
       description:
         "Gentle postures and breathwork to cultivate balance, flexibility, and inner peace.",
       image: "/img/yoga.webp",
-      alt: "Yoga by the beach"
+      alt: "Peaceful beachside yoga session at OLU Ayurveda Beach Resort, Mirissa, Sri Lanka"
     }
   ],
   cta: {
@@ -134,7 +135,7 @@ export const site = {
       { label: "Booking.com", href: "https://www.booking.com/hotel/lk/olu-ayurveda-beach-resort.html?aid=356980&label=gog235jc-10CAsohQFCGW9sdS1heXVydmVkYS1iZWFjaC1yZXNvcnRIM1gDaIUBiAEBmAEzuAEXyAEM2AED6AEB-AEBiAIBqAIBuALc_t3IBsACAdICJGQ4YjY2MDQyLWExMDQtNGRjZi1iMzY1LWNmMjA0ZjkxYzdkY9gCAeACAQ&sid=c56c2d17a032b5e7e98bc9dd08389b2a&dest_id=-2228935&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1763147622&srpvid=26dd872eaca40d3d&type=total&ucfs=1&" }
     ],
     socials: sharedSocials,
-    note: "Copyright © 2025 - OLU Ayurveda Beach Resort - All Rights Reserved. Concept, Design & Development by DW Marketing"
+    note: "Copyright © 2026 - OLU Ayurveda Beach Resort - All Rights Reserved. Concept, Design & Development by DW Marketing"
   },
   gallery: {
     images: [
@@ -233,7 +234,7 @@ export const site = {
       },
       {
         question: "What are your operating hours?",
-        answer: "We open daily from 8.00 AM to 8.00 PM. Evening or early-morning slots can be arranged for in-house guests with 24 hours’ notice."
+        answer: "We are open daily from 8:00 AM to 9:00 PM. Early-morning or late-evening sessions can be arranged for in-house guests with 24 hours’ notice."
       },
       {
         question: "Do you offer accommodation packages?",

@@ -49,14 +49,20 @@ export default function TreatmentModal({ treatment, isOpen, onClose, onBook }: P
 
           {/* Modal */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="treatment-modal-title"
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            onClick={(e) => e.stopPropagation()}
+            onClick={onClose}
           >
-            <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col md:flex-row">
+            <div
+              className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col md:flex-row"
+              onClick={(e) => e.stopPropagation()}
+            >
               {/* Image */}
               <div className="relative h-64 md:h-auto md:w-1/2 bg-olu-beige overflow-hidden">
                 <img
@@ -70,7 +76,7 @@ export default function TreatmentModal({ treatment, isOpen, onClose, onBook }: P
               {/* Content */}
               <div className="flex-1 p-6 md:p-8 overflow-y-auto">
                 <div className="flex items-start justify-between mb-4">
-                  <h2 className="text-3xl md:text-4xl font-semibold text-olu-ink font-serifDisplay">
+                  <h2 id="treatment-modal-title" className="text-3xl md:text-4xl font-semibold text-olu-ink font-serifDisplay">
                     {treatment.title}
                   </h2>
                   <button

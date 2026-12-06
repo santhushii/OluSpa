@@ -166,45 +166,59 @@ button {
   outline-offset: 2px;
 }
 
-/* Prevent layout shift during image loading */
-img[loading="lazy"] {
-  background: linear-gradient(90deg, var(--olu-beige) 25%, var(--olu-sand) 50%, var(--olu-beige) 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s ease-in-out infinite;
-  transition: opacity 0.3s ease-in-out;
-}
-
-img[loading="lazy"]:not([data-loaded]) {
-  opacity: 0.7;
-}
-
-img[loading="lazy"][data-loaded] {
-  opacity: 1;
-}
-
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-/* Smooth image reveal */
-@keyframes imageReveal {
+/* Pure-CSS Hero Progress Bar (zero React re-renders) */
+@keyframes heroProgress {
   from {
-    opacity: 0;
-    transform: scale(1.05);
+    transform: scaleX(0);
   }
   to {
-    opacity: 1;
-    transform: scale(1);
+    transform: scaleX(1);
   }
 }
 
-img {
-  animation: imageReveal 0.5s ease-out;
+.hero-progress-bar {
+  transform-origin: left;
+  animation: heroProgress 7s linear forwards;
+  will-change: transform;
+}
+
+/* Subtle Christmas Snow & Golden Sparkle Atmosphere (uses exact brand cream & gold) */
+.winter-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(251, 247, 240, 0.55) 70%, transparent 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+  animation-name: winterFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.winter-snowflake--gold {
+  background: radial-gradient(circle, rgba(201, 162, 106, 0.95) 0%, rgba(201, 162, 106, 0.4) 70%, transparent 100%);
+  box-shadow: 0 0 8px rgba(201, 162, 106, 0.55);
+}
+
+@keyframes winterFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 14px) * -0.5), 104vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow-layer {
+    display: none;
+  }
+  .hero-progress-bar {
+    animation: none;
+  }
 }
 
 /* Smooth content fade-in */
